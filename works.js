@@ -85,7 +85,7 @@ const WORKS =
   ] },
 
   /*VR*/
-  { titre: "Datascopie", contexte: "scolaire", categorie: "VR", annee: 2026,
+  { titre: "Datascopie", contexte: "scolaire", categorie: ["VR", "Jeu vidéo"], annee: 2026,
   image: "img/VR/3.2.jpg",
   images: ["img/VR/video-microsoft-1995.mp4", "img/VR/video-instagram.mp4", "img/VR/0.jpg", "img/VR/0.2.jpg", "img/VR/1.jpg","img/VR/2.jpg","img/VR/3.jpg","img/VR/4.jpg","img/VR/5.jpg","img/VR/6.jpg" ,"img/VR/7.jpg" ,"img/VR/9.jpg" ,"img/VR/10.jpg" ,"img/VR/11.jpg" ,"img/VR/12.jpg" ,"img/VR/13.jpg" ,"img/VR/14.jpg" ,"img/VR/15.jpg" ,"img/VR/18.jpg" ,"img/VR/19.jpg" ,"img/VR/21.jpg" ,"img/VR/22.jpg" ,"img/VR/25.jpg" ,"img/VR/26.jpg"],
   legendes: ["Balade dans les bureaux de Microsoft en 1995.", "Balade dans les bureaux d'Instagram aujourd'hui."],
@@ -307,7 +307,8 @@ const WORKS =
   /* textes du projet dans la langue choisie (repli sur le français) */
   const tr = (w) => (LANG === "en" && window.TRADUCTIONS && window.TRADUCTIONS[w.titre]) || {};
   const titre = (w) => tr(w).titre || w.titre;
-  const categorie = (c) => (LANG === "en" && window.CATEGORIES_EN && window.CATEGORIES_EN[c]) || c;
+  const categorie = (c) => Array.isArray(c) ? c.map(categorie).join(", ") : ((LANG === "en" && window.CATEGORIES_EN && window.CATEGORIES_EN[c]) || c);
+  const cats = (w) => [].concat(w.categorie);
   const role = (w) => (LANG === "en" && window.ROLES_EN && window.ROLES_EN[w.role]) || w.role;
   const outils = (w) => tr(w).outils || w.outils;
   const textes = (w) => {
@@ -327,8 +328,8 @@ const WORKS =
   let filtre = "Tout", visibles = ORDRE;
   function rendreFiltres() {
     filtersEl.setAttribute("aria-label", T().filtrer);
-    const cats = [...new Set(ORDRE.map((o) => o.w.categorie))];
-    const items = [["Tout", T().tout, ORDRE.length], ...cats.map((c) => [c, categorie(c), ORDRE.filter((o) => o.w.categorie === c).length])];
+    const toutes = [...new Set(ORDRE.flatMap((o) => cats(o.w)))];
+    const items = [["Tout", T().tout, ORDRE.length], ...toutes.map((c) => [c, categorie(c), ORDRE.filter((o) => cats(o.w).includes(c)).length])];
     filtersEl.innerHTML = items.map(([cle, nom, n]) =>
       `<li><button type="button" class="${cle === filtre ? "on" : ""}" data-filtre="${esc(cle)}">${esc(nom)} <span>${n}</span></button></li>`).join("");
   }
@@ -346,7 +347,7 @@ const WORKS =
 
   /* ---------- Un projet par écran ---------- */
   function rendre() {
-    visibles = ORDRE.filter((o) => filtre === "Tout" || o.w.categorie === filtre);
+    visibles = ORDRE.filter((o) => filtre === "Tout" || cats(o.w).includes(filtre));
     worksEl.innerHTML = visibles.map((o, k) => {
       const { w, n } = o;
       const total = (w.images && w.images.length) || 1;
