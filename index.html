@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nolan Amestonn — Portfolio 2027</title>
+  <meta name="description" content="Portfolio de Nolan Amestonn, Digital Arts & Design, ESAD d'Orléans. Illustration, 3D, jeu vidéo, code, fresque.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23faff12%22/%3E%3Ctext x=%2216%22 y=%2225%22 font-family=%22Arial Black,Arial%22 font-weight=%22900%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%23000000%22%3EN%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Nolan Amestonn — Portfolio 2027">
+  <meta property="og:description" content="Illustration, 3D, jeu vidéo, code, fresque. Digital Arts &amp; Design, ESAD Orléans.">
+  <meta property="og:image" content="img-web/digitalart/dessin.jpg">
+  <meta name="theme-color" content="#faff12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="itch.css">
+</head>
+
+<body>
+<a class="evite" href="#projets" data-en="Skip to projects">Aller aux projets</a>
+
+<!-- ================= LA PAGE : une colonne centrée, comme une page de créateur ================= -->
+<main class="colonne">
+
+  <nav class="onglets" id="accueil">
+    <a href="#projets" data-en="Projects">Projets</a>
+    <a href="#parcours" data-en="Background">Parcours</a>
+    <a href="#contact">Contact</a>
+    <div class="langue" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+
+  <!-- profil -->
+  <section class="bloc profil-bloc">
+    <div class="bio">
+      <div class="identite">
+        <img class="avatar" src="img-web/profil/photo.jpg" alt="Nolan Amestonn" onerror="this.onerror=null;this.src='img-web/PP/3.jpg'">
+        <div>
+          <h1>Nolan Amestonn</h1>
+          <p data-en="Digital Arts &amp; Design · ESAD Orléans · Portfolio 2027">Digital Arts &amp; Design · ESAD Orléans · Portfolio 2027</p>
+        </div>
+      </div>
+      <p class="bio-texte" data-en="Third-year student in Digital Arts &amp; Design at the ESAD in Orléans. I draw, I model in 3D, I code games and I paint murals. I like moving from one tool to another: from the graphics tablet to Unity, all the way to the wall of a baseball field.">
+        Étudiant en 3<sup>e</sup> année de Digital Arts &amp; Design à l'ESAD d'Orléans. Je dessine, je modélise en 3D,
+        je code des jeux et je peins des fresques. J'aime passer d'un outil à l'autre&nbsp;: de la tablette graphique à Unity,
+        jusqu'au mur d'un terrain de baseball.
+      </p>
+      <div class="boutons">
+        <a class="bouton" href="#projets"><span data-en="See the projects">Voir les projets</span></a>
+        <a class="bouton bouton-2" href="#contact"><span data-en="Contact me">Me contacter</span></a>
+      </div>
+    </div>
+    <div class="infos">
+      <h2 class="petit-titre" data-en="More information">Plus d'infos</h2>
+      <dl>
+        <div><dt data-en="Studies">Formation</dt><dd data-en="BA (DNA) Digital Arts &amp; Design, ESAD Orléans, 3rd year">DNA Digital Arts &amp; Design, ESAD Orléans, 3<sup>e</sup> année</dd></div>
+        <div><dt data-en="Tools">Outils</dt><dd>Clip Studio Paint, Krita, Blender, Unity, p5.js, HTML / CSS / JS, Bitsy</dd></div>
+        <div><dt data-en="Also">À côté</dt><dd data-en="Baseball player, logos and murals for the Red Castors">Joueur de baseball, logos et fresques pour les Red Castors</dd></div>
+        <div><dt data-en="Based in">Lieu</dt><dd>Orléans, France</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- projets -->
+  <section class="bloc projets" id="projets">
+    <div class="bloc-tete">
+      <h2 class="bloc-titre"><span data-en="Projects">Projets</span> <small id="nb">16</small></h2>
+    </div>
+    <ul class="filters" id="filters" aria-label="Filtrer par catégorie"></ul>
+    <div class="expos" id="works"></div>
+  </section>
+
+  <!-- parcours -->
+  <section class="bloc parcours-bloc" id="parcours">
+    <div class="bloc-tete"><h2 class="bloc-titre" data-en="Background">Parcours</h2></div>
+    <ol class="parcours">
+      <li><span>2026—27</span><b data-en="3rd year BA (DNA), Digital Arts &amp; Design">3<sup>e</sup> année DNA, Digital Arts &amp; Design</b><em>ESAD Orléans</em></li>
+      <li><span>2025—26</span><b data-en="2nd year BA (DNA), Digital Arts &amp; Design">2<sup>e</sup> année DNA, Digital Arts &amp; Design</b><em>ESAD Orléans</em></li>
+      <li><span>2024—25</span><b data-en="1st year BA (DNA)">1<sup>re</sup> année DNA</b><em>ESAD Orléans</em></li>
+      <li><span>2023—24</span><b data-en="Applied arts, distance learning">Arts appliqués, à distance</b><em>EDAA Reims</em></li>
+      <li><span>2022—23</span><b data-en="High school diploma, STI2D">Terminale STI2D</b><em data-en="Lycée Jules Renard, Nevers">Lycée Jules Renard, Nevers</em></li>
+    </ol>
+  </section>
+
+  <!-- contact -->
+  <section class="bloc contact" id="contact">
+    <div class="bloc-tete"><h2 class="bloc-titre" data-en="Contact me">Contactez-moi</h2></div>
+    <div class="contact-grille">
+      <a class="ct-carte" href="mailto:namestonn@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><small>E-mail</small><b>namestonn@gmail.com</b></span></a>
+      <a class="ct-carte" href="https://www.instagram.com/n0l.art/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg><span><small>Instagram</small><b>@n0l.art</b></span></a>
+      <a class="ct-carte" href="https://www.linkedin.com/in/nolan-amestonn/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3.5" fill="currentColor"/><rect x="6" y="10" width="2.8" height="8" fill="var(--fond-col)"/><circle cx="7.4" cy="6.9" r="1.7" fill="var(--fond-col)"/><path d="M11 10h2.7v1.2c.5-.8 1.5-1.5 3-1.5 2.4 0 3.3 1.5 3.3 4.1V18h-2.8v-3.7c0-1.2-.3-2.1-1.5-2.1s-1.9.9-1.9 2.1V18H11z" fill="var(--fond-col)"/></svg><span><small>LinkedIn</small><b>Nolan Amestonn</b></span></a>
+    </div>
+    <div class="contact-row">
+      <button type="button" class="bouton" id="ct-copy" data-en="Copy e-mail address">Copier l'adresse e-mail</button>
+      <span class="ct-msg" id="ct-msg" role="status"></span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 Nolan Amestonn — Portfolio 2027</span>
+  <a href="#accueil" data-en="Back to top ↑">Haut de page ↑</a>
+</footer>
+
+<script src="traductions.js"></script>
+<script src="works.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>
